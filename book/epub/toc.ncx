@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en-GB">
+	<head>
+		<meta content="https://standardebooks.org/ebooks/karl-marx_friedrich-engels/the-communist-manifesto/samuel-moore" name="dtb:uid"/>
+	</head>
+	<docTitle>
+		<text>Table of Contents</text>
+	</docTitle>
+	<navMap id="navmap">
+		<navPoint id="navpoint-1" playOrder="1">
+			<navLabel>
+				<text>Titlepage</text>
+			</navLabel>
+			<content src="text/titlepage.xhtml"/>
+		</navPoint>
+		<navPoint id="navpoint-2" playOrder="2">
+			<navLabel>
+				<text>Imprint</text>
+			</navLabel>
+			<content src="text/imprint.xhtml"/>
+		</navPoint>
+		<navPoint id="navpoint-3" playOrder="3">
+			<navLabel>
+				<text>Preface</text>
+			</navLabel>
+			<content src="text/preface.xhtml"/>
+		</navPoint>
+		<navPoint id="navpoint-4" playOrder="4">
+			<navLabel>
+				<text>Introduction</text>
+			</navLabel>
+			<content src="text/introduction.xhtml"/>
+		</navPoint>
+		<navPoint id="navpoint-5" playOrder="5">
+			<navLabel>
+				<text>The Communist Manifesto</text>
+			</navLabel>
+			<content src="text/halftitlepage.xhtml"/>
+			<navPoint id="navpoint-6" playOrder="6">
+				<navLabel>
+					<text>I: Bourgeois and Proletarians</text>
+				</navLabel>
+				<content src="text/chapter-1.xhtml"/>
+			</navPoint>
+			<navPoint id="navpoint-7" playOrder="7">
+				<navLabel>
+					<text>II: Proletarians and Communists</text>
+				</navLabel>
+				<content src="text/chapter-2.xhtml"/>
+			</navPoint>
+			<navPoint id="navpoint-8" playOrder="8">
+				<navLabel>
+					<text>III: Socialist and Communist Literature</text>
+				</navLabel>
+				<content src="text/chapter-3.xhtml"/>
+				<navPoint id="navpoint-9" playOrder="9">
+					<navLabel>
+						<text>1: Reactionary Socialism</text>
+					</navLabel>
+					<content src="text/chapter-3.xhtml#reactionary-socialism"/>
+					<navPoint id="navpoint-10" playOrder="10">
+						<navLabel>
+							<text>(A) Feudal Socialism</text>
+						</navLabel>
+						<content src="text/chapter-3.xhtml#feudal-socialism"/>
+					</navPoint>
+					<navPoint id="navpoint-11" playOrder="11">
+						<navLabel>
+							<text>(B) Petty-Bourgeois Socialism</text>
+						</navLabel>
+						<content src="text/chapter-3.xhtml#petty-bourgeois-socialism"/>
+					</navPoint>
+					<navPoint id="navpoint-12" playOrder="12">
+						<navLabel>
+							<text>(C) German, or “True,” Socialism</text>
+						</navLabel>
+						<content src="text/chapter-3.xhtml#german-true-socialism"/>
+					</navPoint>
+				</navPoint>
+				<navPoint id="navpoint-13" playOrder="13">
+					<navLabel>
+						<text>2: Conservative or Bourgeois Socialism</text>
+					</navLabel>
+					<content src="text/chapter-3.xhtml#conservative-or-bourgeois-socialism"/>
+				</navPoint>
+				<navPoint id="navpoint-14" playOrder="14">
+					<navLabel>
+						<text>3: Critical-Utopian Socialism and Communism</text>
+					</navLabel>
+					<content src="text/chapter-3.xhtml#critical-utopian-socialism-and-communism"/>
+				</navPoint>
+			</navPoint>
+			<navPoint id="navpoint-15" playOrder="15">
+				<navLabel>
+					<text>IV: Position of the Communists in Relation to the Various Existing Opposition Parties</text>
+				</navLabel>
+				<content src="text/chapter-4.xhtml"/>
+			</navPoint>
+		</navPoint>
+		<navPoint id="navpoint-16" playOrder="16">
+			<navLabel>
+				<text>Endnotes</text>
+			</navLabel>
+			<content src="text/endnotes.xhtml"/>
+		</navPoint>
+		<navPoint id="navpoint-17" playOrder="17">
+			<navLabel>
+				<text>Colophon</text>
+			</navLabel>
+			<content src="text/colophon.xhtml"/>
+		</navPoint>
+		<navPoint id="navpoint-18" playOrder="18">
+			<navLabel>
+				<text>Uncopyright</text>
+			</navLabel>
+			<content src="text/uncopyright.xhtml"/>
+		</navPoint>
+	</navMap>
+</ncx>

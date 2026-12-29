@@ -1,0 +1,2 @@
+# Font Notice
+Atkinson Hyperlegible Next, EB Garamond, Literata, Roboto, and Roboto Mono are licensed under OFL 1.1. Roboto Slab is licensed under Apache-2.0. These fonts, as included in Bibliothecula, were converted to WOFF2 and subsetted by Fontsource. License texts are included in the "LICENSE" file in each subdirectory of this directory: "atkinson-hyperlegible-next/LICENSE", "eb-garamond/LICENSE", "literata/LICENSE", "roboto/LICENSE", "roboto-mono/LICENSE", and "roboto-slab/LICENSE".

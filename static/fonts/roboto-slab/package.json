@@ -1,0 +1,61 @@
+{
+  "name": "@fontsource-variable/roboto-slab",
+  "version": "6.0.1",
+  "description": "Self-host the Roboto Slab font.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "fontsource",
+    "font",
+    "font family",
+    "google fonts",
+    "roboto-slab",
+    "Roboto Slab",
+    "css",
+    "sass",
+    "front-end",
+    "web",
+    "typeface",
+    "variable"
+  ],
+  "homepage": "https://fontsource.org/fonts/roboto-slab",
+  "bugs": {
+    "url": "https://github.com/fontsource/font-files/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fontsource/font-files.git",
+    "directory": "fonts/google/variable/roboto-slab"
+  },
+  "funding": "https://github.com/sponsors/ayuhito",
+  "fontsource": "929f15da6cff2a2617cd65b6dc118fbe1c7f7b27be02315194537ea56250ade3",
+  "publishHash": "62273e8541914f14cca14908b4d211583d4ea09bca3f5dc999b3402c1fe50f0d",
+  "main": "index.css",
+  "types": "index.d.css.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.css.ts",
+      "default": "./index.css"
+    },
+    "./index.css": {
+      "types": "./index.d.css.ts",
+      "default": "./index.css"
+    },
+    "./index": {
+      "types": "./index.d.css.ts",
+      "default": "./index.css"
+    },
+    "./wght.css": {
+      "types": "./index.d.css.ts",
+      "default": "./wght.css"
+    },
+    "./wght": {
+      "types": "./index.d.css.ts",
+      "default": "./wght.css"
+    },
+    "./files/*": "./files/*",
+    "./LICENSE": "./LICENSE",
+    "./package.json": "./package.json",
+    "./scss": "./scss/metadata.scss",
+    "./scss/*": "./scss/*"
+  }
+}
