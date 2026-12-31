@@ -14,10 +14,25 @@ Supports EPUB,
 Copyright 2026 exopto. Licensed under MIT OR Apache-2.0.
 
 ## Installation
-curl 
+Requires the Rust toolchain (including `cargo`) installed. You can optionally download prebuilt binaries at <https://github.com/exopto/bibliothecula/releases/latest>.
+
+**Install the latest commit to main**
+```sh
+cargo install --git https://github.com/exopto/bibliothecula/tree/main
+```
+
+**Docker-compose:**
 
 ## Usage
+Help:
+```
+biblio --help
+```
 
+Run Bibliothecula:
+```
+biblio bibliothecula.db
+```
 ## Credits
 Inspired by Stump and Apple Books. This project was originally conceived after trying out Stump and expressing confusion at some of the design decisions of the project. So I combined Stump's vision of a lean Rust library with Apple's abstraction and simplicity.
 

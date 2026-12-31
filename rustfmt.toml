@@ -1,0 +1,19 @@
+# These rules do not deviate from rustfmt's default behavior; i.e., the set of all code with these rules should be a subset of hte set of all code with the default rules.
+# Therefore, running rustfmt without these rules after these rules are applied should make no change to the file at all.
+# Contributors: Run cargo +nightly fmt with these rules whenever needed, or run it from stable, or don't run it at all. If you don't, I will probably run it at some point before or after merging. 
+use_field_init_shorthand = true
+use_try_shorthand = true
+
+# Nightly
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+format_code_in_doc_comments = true
+wrap_comments = true
+normalize_comments = true
+reorder_impl_items = true
+condense_wildcard_suffixes = true
+normalize_doc_attributes = true
+hex_literal_case = "Upper"
+float_literal_trailing_zero = "Always"
+format_macro_matchers = true
+format_strings = true

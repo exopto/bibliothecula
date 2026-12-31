@@ -1,13 +1,17 @@
+use anyhow::Result;
 use axum::{
     Router,
+    extract::Request,
     http::StatusCode,
     response::{Html, IntoResponse, Json, Response},
     routing::get,
 };
-use tower_http::services::ServeDir;
+use tower_http::{
+    services::ServeDir,
+    trace::TraceLayer,
+};
+use tracing::Span;
 use tracing_subscriber::EnvFilter;
-use anyhow::{Error, Result};
-
 
 trait ToServerError<T> {
     fn server_err(self, msg: &'static str) -> Result<T, AppError>;
@@ -15,7 +19,10 @@ trait ToServerError<T> {
 
 impl<T, E: Into<anyhow::Error>> ToServerError<T> for Result<T, E> {
     fn server_err(self, msg: &'static str) -> Result<T, AppError> {
-        self.map_err(|err| AppError::ServerError {msg, err: err.into()})
+        self.map_err(|err| AppError::ServerError {
+            msg,
+            err: err.into(),
+        })
     }
 }
 
@@ -24,22 +31,56 @@ async fn main() {
     let app = Router::new()
         .route("/books", get(books))
         .nest_service("/book", ServeDir::new("book"))
-        .nest_service("/static", ServeDir::new("static"));
+        .nest_service("/static", ServeDir::new("static"))
+        .layer(
+            // Tracing
+            TraceLayer::new_for_http()
+                // Uh huh oh yeah we logging. Make span tells requesting. On response responding!
+                .make_span_with(|req: &Request| {
+                    let request = format!(
+                        "{} {}?{} {:?}",
+                        req.method(),
+                        req.uri().path(),
+                        req.uri().query().unwrap_or(""),
+                        req.version()
+                    );
+                    tracing::info_span!("", message = &request)
+                })
+                .on_response(
+                    |res: &Response, latency: std::time::Duration, _span: &Span| {
+                        let status = res.status();
+                        if status.is_client_error() || status.is_server_error() {
+                            tracing::warn!("{status} - {latency:?}");
+                        } else {
+                            tracing::info!("{status} - {latency:?}");
+                        }
+                    },
+                ),
+        );
 
-    let listener = tokio::net::TcpListener::bind("localhost:3000").await.unwrap();
+    tracing_subscriber::fmt()
+        .with_env_filter(EnvFilter::new("info,bibliothecula=debug"))
+        .init();
+
+    let listener = tokio::net::TcpListener::bind("localhost:3000")
+        .await
+        .unwrap();
     axum::serve(listener, app).await.unwrap();
 }
 
 enum AppError {
     NotFound,
-    ServerError {msg: &'static str, err: anyhow::Error},
+    ServerError {
+        msg: &'static str,
+        err: anyhow::Error,
+    },
 }
 
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
         let (status, msg) = match self {
             AppError::NotFound => (StatusCode::NOT_FOUND, "Not Found"),
-            AppError::ServerError {msg, err} => {
+            AppError::ServerError { msg, err } => {
                 tracing::error!("{err:?}");
                 (StatusCode::INTERNAL_SERVER_ERROR, msg)
             }

@@ -5,9 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Bibliothecula - My Library</title>
 
-	<link rel="preload" href="/fonts/roboto/files/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="static/fonts/roboto-slab/wght.css">
-	<link rel="stylesheet" href="static/fonts/roboto-slab/wght-italic.css">
+	<link rel="preload" href="static/fonts/literata/files/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="static/fonts/literata/wght.css">
+	<link rel="stylesheet" href="static/fonts/literata/wght-italic.css">
 
 	<link rel="icon" href="static/favicon/favicon.ico">
 	<link rel="apple-touch-icon" href="static/favicon/apple-touch-icon.png">
@@ -15,11 +15,38 @@
 
 	<style>
 	    body {
-			font-family: "Roboto Slab Variable", sans-serif;
+			font-family: "Literata Variable", sans-serif;
+			display: flex;
+			gap: 16px;
+			height: 100dvh;
+			margin: 0;
+			background-color: #ffdeaf;
+		}
+		body > * {
+		    padding: 3rem;
+			flex: 1
+		}
+		aside {
+		    min-width: 10%;
+			width: 15%;
+			max-width: 15%;
+			background-color: #ffdeaf;
+		}
+		main {
+		    border-left: 3px solid #ead2af;
+			background-color: #fff0db
 		}
 	</style>
 </head>
 <body>
-    <h1>My Library</h1>
+    
+    <aside>
+        <nav>
+        Bibliothecula
+        </nav>
+    </aside>
+    <main>
+        <h1>My Library</h1>
+    </main>
 </body>
 </html>
